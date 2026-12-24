@@ -1,0 +1,973 @@
+:root {
+  /* Defines the deepest background color used by the page gradient */
+  --bg-deep: #060913;
+  /* Defines the middle background color used by the page gradient */
+  --bg-mid: #0c1428;
+  /* Defines the translucent base fill for glass surfaces */
+  --glass-fill: rgba(255, 255, 255, 0.085);
+  /* Defines a stronger translucent fill for glass surfaces */
+  --glass-fill-strong: rgba(255, 255, 255, 0.14);
+  /* Defines the primary glass-border color */
+  --glass-border: rgba(255, 255, 255, 0.34);
+  /* Defines a softer glass-border color */
+  --glass-border-soft: rgba(255, 255, 255, 0.14);
+  /* Defines the main text color */
+  --text-primary: #f6fbff;
+  /* Defines the muted secondary text color */
+  --text-muted: rgba(226, 238, 255, 0.65);
+  /* Defines the cyan accent color */
+  --cyan: #7ef2ff;
+  /* Defines the pale blue accent color */
+  --ice: #c4e4ff;
+  /* Defines the violet accent color */
+  --violet: #b6b8ff;
+  /* Defines the green success/accent color */
+  --emerald: #6effc8;
+  /* Defines the pink/rose accent color */
+  --rose: #ff7e9d;
+  --ring-circumference: 779.115; /* 2 * pi * 124 */
+  /* Stores the dynamic horizontal position of the card glare */
+  --glint-x: 50%;
+  /* Stores the dynamic vertical position of the card glare */
+  --glint-y: 25%;
+}
+
+*,
+*::before,
+*::after {
+  /* Includes padding and borders in element dimensions */
+  box-sizing: border-box;
+  /* Sets the outer spacing around the element */
+  margin: 0;
+  /* Sets the inner spacing around the element */
+  padding: 0;
+}
+
+html,
+body {
+  /* Sets the minimum height allowed for the element */
+  min-height: 100%;
+}
+
+body {
+  /* Chooses the font family for text rendering */
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Sets the foreground text color */
+  color: var(--text-primary);
+  /* Sets a solid, gradient, or image background */
+  background: radial-gradient(circle at 50% 18%, #152242 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+  /* Defines the element layout mode */
+  display: grid;
+  /* Centers grid children along both axes */
+  place-items: center;
+  /* Controls horizontal overflow behavior */
+  overflow-x: hidden;
+  /* Sets the inner spacing around the element */
+  padding: 2rem 1.25rem;
+  /* Improves text rendering in WebKit browsers */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Ambient Light & Mirror Horizon ---------- */
+.ambient-scene {
+  /* Defines the element positioning method */
+  position: fixed;
+  /* Sets top, right, bottom, and left offsets together */
+  inset: 0;
+  /* Controls whether the element receives pointer interactions */
+  pointer-events: none;
+  /* Controls how content outside the element box is handled */
+  overflow: hidden;
+  /* Controls the element stacking order */
+  z-index: 0;
+}
+
+.orb {
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Rounds the element corners */
+  border-radius: 50%;
+  /* Applies visual filters such as blur or drop shadow */
+  filter: blur(70px);
+  /* Controls the element transparency */
+  opacity: 0.55;
+  /* Adds a named animation and its timing behavior */
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.orb-cyan {
+  /* Sets the element width */
+  width: 34rem;
+  /* Sets the element height */
+  height: 34rem;
+  /* Offsets the element from the top */
+  top: -8rem;
+  /* Offsets the element from the left */
+  left: 10%;
+  /* Sets a solid, gradient, or image background */
+  background: radial-gradient(circle, rgba(126, 242, 255, 0.55), transparent 70%);
+}
+
+.orb-violet {
+  /* Sets the element width */
+  width: 30rem;
+  /* Sets the element height */
+  height: 30rem;
+  /* Offsets the element from the top */
+  top: 18%;
+  /* Offsets the element from the right */
+  right: 8%;
+  /* Sets a solid, gradient, or image background */
+  background: radial-gradient(circle, rgba(164, 152, 255, 0.45), transparent 70%);
+  /* Delays the start of the animation */
+  animation-delay: -6s;
+}
+
+.orb-ice {
+  /* Sets the element width */
+  width: 26rem;
+  /* Sets the element height */
+  height: 26rem;
+  /* Offsets the element from the bottom */
+  bottom: 4%;
+  /* Offsets the element from the left */
+  left: 35%;
+  /* Sets a solid, gradient, or image background */
+  background: radial-gradient(circle, rgba(220, 244, 255, 0.35), transparent 70%);
+  /* Delays the start of the animation */
+  animation-delay: -11s;
+}
+
+.light-beam {
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Sets top, right, bottom, and left offsets together */
+  inset: -25% -15%;
+  background: conic-gradient(
+    from 210deg at 50% 35%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.05) 35deg,
+    rgba(126, 242, 255, 0.09) 60deg,
+    transparent 105deg,
+    transparent 360deg
+  );
+  /* Applies a visual transform such as rotation or movement */
+  transform: rotate(-8deg);
+}
+
+.mirror-horizon {
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Offsets the element from the left */
+  left: 0;
+  /* Offsets the element from the right */
+  right: 0;
+  /* Offsets the element from the bottom */
+  bottom: 0;
+  /* Sets the element height */
+  height: 36vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(180, 224, 255, 0.025) 14%,
+    rgba(4, 7, 16, 0.86) 100%
+  );
+  /* Sets the top border */
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: inset 0 1px 18px rgba(255, 255, 255, 0.08);
+}
+
+@keyframes drift {
+  0% {
+    /* Applies a visual transform such as rotation or movement */
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    /* Applies a visual transform such as rotation or movement */
+    transform: translate3d(2.5rem, 1.75rem, 0) scale(1.08);
+  }
+}
+
+/* ---------- Main Stage & Assembly ---------- */
+.stage {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Controls the element stacking order */
+  z-index: 1;
+  /* Sets the element width */
+  width: 100%;
+  /* Sets the maximum allowed width */
+  max-width: 470px;
+}
+
+.stopwatch-assembly {
+  /* Defines the element layout mode */
+  display: flex;
+  /* Defines the direction of flex items */
+  flex-direction: column;
+  /* Aligns children along the cross axis */
+  align-items: center;
+}
+
+/* ---------- Crystal Clear Mirror Card ---------- */
+.crystal-card {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Sets the element width */
+  width: 100%;
+  /* Sets the inner spacing around the element */
+  padding: 1.75rem 1.75rem 1.45rem;
+  /* Rounds the element corners */
+  border-radius: 30px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(170, 220, 255, 0.04) 68%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+  /* Blurs and adjusts content behind the glass surface */
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  /* Provides glass backdrop filtering for WebKit browsers */
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  /* Sets the border width, style, and color */
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 30px 65px rgba(2, 6, 18, 0.65),
+    0 8px 24px rgba(126, 242, 255, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 10px rgba(126, 242, 255, 0.12);
+  /* Controls how content outside the element box is handled */
+  overflow: hidden;
+  /* Animates property changes smoothly */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.crystal-card:hover {
+  /* Applies a visual transform such as rotation or movement */
+  transform: translateY(-2px);
+  box-shadow:
+    0 34px 72px rgba(2, 6, 18, 0.72),
+    0 10px 30px rgba(126, 242, 255, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 12px rgba(126, 242, 255, 0.18);
+}
+
+/* Interactive cursor-following specular mirror glare */
+.specular-sheen {
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Sets top, right, bottom, and left offsets together */
+  inset: 0;
+  /* Controls whether the element receives pointer interactions */
+  pointer-events: none;
+  background:
+    radial-gradient(
+      420px circle at var(--glint-x) var(--glint-y),
+      rgba(255, 255, 255, 0.24),
+      rgba(196, 228, 255, 0.06) 40%,
+      transparent 72%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 12%,
+      rgba(255, 255, 255, 0.19) 25%,
+      rgba(255, 255, 255, 0.04) 36%,
+      transparent 52%
+    );
+  /* Controls how the element blends with layers below */
+  mix-blend-mode: screen;
+}
+
+/* Crisp faceted bevel highlight */
+.edge-prism {
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Sets top, right, bottom, and left offsets together */
+  inset: 6px;
+  /* Rounds the element corners */
+  border-radius: 24px;
+  /* Sets the border width, style, and color */
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  /* Controls whether the element receives pointer interactions */
+  pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+.card-header {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Controls the element stacking order */
+  z-index: 2;
+  /* Defines the element layout mode */
+  display: flex;
+  /* Aligns children along the cross axis */
+  align-items: center;
+  /* Aligns children along the main axis */
+  justify-content: space-between;
+  /* Sets the bottom outer spacing */
+  margin-bottom: 1.25rem;
+}
+
+.brand {
+  /* Defines the element layout mode */
+  display: inline-flex;
+  /* Aligns children along the cross axis */
+  align-items: center;
+  /* Sets spacing between grid or flex children */
+  gap: 0.55rem;
+}
+
+.prism-dot {
+  /* Sets the element width */
+  width: 10px;
+  /* Sets the element height */
+  height: 10px;
+  /* Rounds the element corners */
+  border-radius: 50%;
+  /* Sets a solid, gradient, or image background */
+  background: linear-gradient(135deg, #ffffff, var(--cyan));
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: 0 0 12px rgba(126, 242, 255, 0.85);
+}
+
+.brand-name {
+  /* Sets the text size */
+  font-size: 0.75rem;
+  /* Sets the text weight */
+  font-weight: 600;
+  /* Adds or removes space between characters */
+  letter-spacing: 0.2em;
+  /* Sets the foreground text color */
+  color: rgba(240, 248, 255, 0.88);
+}
+
+.status-pill {
+  /* Defines the element layout mode */
+  display: inline-flex;
+  /* Aligns children along the cross axis */
+  align-items: center;
+  /* Sets spacing between grid or flex children */
+  gap: 0.45rem;
+  /* Sets the inner spacing around the element */
+  padding: 0.34rem 0.72rem;
+  /* Rounds the element corners */
+  border-radius: 999px;
+  /* Sets the text size */
+  font-size: 0.69rem;
+  /* Sets the text weight */
+  font-weight: 600;
+  /* Adds or removes space between characters */
+  letter-spacing: 0.12em;
+  /* Sets a solid, gradient, or image background */
+  background: rgba(255, 255, 255, 0.08);
+  /* Sets the border width, style, and color */
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  /* Sets the foreground text color */
+  color: var(--ice);
+  /* Animates property changes smoothly */
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.status-indicator {
+  /* Sets the element width */
+  width: 7px;
+  /* Sets the element height */
+  height: 7px;
+  /* Rounds the element corners */
+  border-radius: 50%;
+  /* Sets a solid, gradient, or image background */
+  background: var(--ice);
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: 0 0 8px var(--ice);
+  /* Animates property changes smoothly */
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.status-pill[data-state="running"] {
+  /* Sets the foreground text color */
+  color: var(--emerald);
+  /* Sets the border color */
+  border-color: rgba(110, 255, 200, 0.45);
+  /* Sets a solid, gradient, or image background */
+  background: rgba(110, 255, 200, 0.12);
+}
+
+.status-pill[data-state="running"] .status-indicator {
+  /* Sets a solid, gradient, or image background */
+  background: var(--emerald);
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: 0 0 10px var(--emerald);
+  /* Adds a named animation and its timing behavior */
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.status-pill[data-state="paused"] {
+  /* Sets the foreground text color */
+  color: #ffd38c;
+  /* Sets the border color */
+  border-color: rgba(255, 211, 140, 0.42);
+  /* Sets a solid, gradient, or image background */
+  background: rgba(255, 211, 140, 0.1);
+}
+
+.status-pill[data-state="paused"] .status-indicator {
+  /* Sets a solid, gradient, or image background */
+  background: #ffd38c;
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: 0 0 8px #ffd38c;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    /* Controls the element transparency */
+    opacity: 1;
+    /* Applies a visual transform such as rotation or movement */
+    transform: scale(1);
+  }
+  50% {
+    /* Controls the element transparency */
+    opacity: 0.45;
+    /* Applies a visual transform such as rotation or movement */
+    transform: scale(0.8);
+  }
+}
+
+/* ---------- Dial & Numeric Display ---------- */
+.dial-container {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Controls the element stacking order */
+  z-index: 2;
+  /* Sets the element width */
+  width: 280px;
+  /* Sets the element height */
+  height: 280px;
+  /* Sets the outer spacing around the element */
+  margin: 0 auto 1.6rem;
+  /* Defines the element layout mode */
+  display: grid;
+  /* Centers grid children along both axes */
+  place-items: center;
+  /* Rounds the element corners */
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 25%,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(0, 10, 25, 0.22) 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -10px 24px rgba(5, 12, 32, 0.45),
+    0 14px 30px rgba(3, 8, 22, 0.35);
+  /* Sets the border width, style, and color */
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.chrono-ring {
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Sets top, right, bottom, and left offsets together */
+  inset: 0;
+  /* Sets the element width */
+  width: 100%;
+  /* Sets the element height */
+  height: 100%;
+  /* Applies a visual transform such as rotation or movement */
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  /* Sets the fill color or paint for the SVG shape */
+  fill: none;
+  /* Sets the outline color or paint for the SVG shape */
+  stroke: rgba(255, 255, 255, 0.1);
+  /* Sets the thickness of the SVG outline */
+  stroke-width: 4.5;
+}
+
+.ring-ticks {
+  /* Sets the fill color or paint for the SVG shape */
+  fill: none;
+  /* Sets the outline color or paint for the SVG shape */
+  stroke: rgba(255, 255, 255, 0.22);
+  /* Sets the thickness of the SVG outline */
+  stroke-width: 5;
+  /* Creates dashed SVG stroke patterns */
+  stroke-dasharray: 1.5 10.438;
+}
+
+.ring-progress {
+  /* Sets the fill color or paint for the SVG shape */
+  fill: none;
+  /* Sets the outline color or paint for the SVG shape */
+  stroke: url(#ringPrism);
+  /* Sets the thickness of the SVG outline */
+  stroke-width: 5;
+  /* Defines the shape used at the ends of SVG strokes */
+  stroke-linecap: round;
+  /* Creates dashed SVG stroke patterns */
+  stroke-dasharray: var(--ring-circumference);
+  /* Offsets the SVG dash pattern to show progress */
+  stroke-dashoffset: var(--ring-circumference);
+  /* Applies visual filters such as blur or drop shadow */
+  filter: drop-shadow(0 0 8px rgba(126, 242, 255, 0.65));
+}
+
+.time-readout {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Aligns text horizontally */
+  text-align: center;
+  /* Chooses the font family for text rendering */
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Uses consistent numeric glyph widths */
+  font-variant-numeric: tabular-nums;
+  /* Controls whether users can select the text */
+  user-select: none;
+}
+
+.time-main {
+  /* Sets the text size */
+  font-size: 2.35rem;
+  /* Sets the text weight */
+  font-weight: 600;
+  /* Adds or removes space between characters */
+  letter-spacing: -0.02em;
+  /* Sets the vertical height of each text line */
+  line-height: 1.1;
+  /* Sets a solid, gradient, or image background */
+  background: linear-gradient(180deg, #ffffff 15%, #c8edff 90%);
+  /* Clips the background to the text in WebKit browsers */
+  -webkit-background-clip: text;
+  /* Clips the background to the text */
+  background-clip: text;
+  /* Sets the foreground text color */
+  color: transparent;
+  /* Applies visual filters such as blur or drop shadow */
+  filter: drop-shadow(0 2px 10px rgba(126, 242, 255, 0.28));
+}
+
+.time-sub {
+  /* Sets the top outer spacing */
+  margin-top: 0.2rem;
+  /* Sets the text size */
+  font-size: 1.35rem;
+  /* Sets the text weight */
+  font-weight: 500;
+  /* Sets the foreground text color */
+  color: var(--cyan);
+  /* Adds a glow or shadow to text */
+  text-shadow: 0 0 14px rgba(126, 242, 255, 0.45);
+}
+
+.ms-dot {
+  /* Controls the element transparency */
+  opacity: 0.7;
+}
+
+/* ---------- Mirror Glass Buttons ---------- */
+.controls {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Controls the element stacking order */
+  z-index: 2;
+  /* Defines the element layout mode */
+  display: grid;
+  /* Defines the grid column tracks */
+  grid-template-columns: repeat(3, 1fr);
+  /* Sets spacing between grid or flex children */
+  gap: 0.75rem;
+}
+
+.mirror-btn {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Defines the element layout mode */
+  display: inline-flex;
+  /* Aligns children along the cross axis */
+  align-items: center;
+  /* Aligns children along the main axis */
+  justify-content: center;
+  /* Sets spacing between grid or flex children */
+  gap: 0.45rem;
+  /* Sets the element height */
+  height: 50px;
+  /* Sets the inner spacing around the element */
+  padding: 0 0.9rem;
+  /* Rounds the element corners */
+  border-radius: 16px;
+  /* Sets the border width, style, and color */
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  /* Blurs and adjusts content behind the glass surface */
+  backdrop-filter: blur(14px);
+  /* Provides glass backdrop filtering for WebKit browsers */
+  -webkit-backdrop-filter: blur(14px);
+  /* Sets the foreground text color */
+  color: var(--text-primary);
+  /* Chooses the font family for text rendering */
+  font-family: inherit;
+  /* Sets the text size */
+  font-size: 0.92rem;
+  /* Sets the text weight */
+  font-weight: 600;
+  /* Adds or removes space between characters */
+  letter-spacing: 0.02em;
+  /* Sets the mouse cursor shown over the element */
+  cursor: pointer;
+  /* Controls how content outside the element box is handled */
+  overflow: hidden;
+  box-shadow:
+    0 8px 20px rgba(3, 8, 22, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 4px rgba(255, 255, 255, 0.12);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+
+/* Glossy top-half mirror highlight inside each button */
+.btn-glass {
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Sets top, right, bottom, and left offsets together */
+  inset: 1px 1px 50%;
+  /* Rounds the element corners */
+  border-radius: 14px 14px 40% 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.03)
+  );
+  /* Controls whether the element receives pointer interactions */
+  pointer-events: none;
+}
+
+/* Sweep glint on hover */
+.mirror-btn::after {
+  /* Provides generated content for the pseudo-element */
+  content: "";
+  /* Defines the element positioning method */
+  position: absolute;
+  /* Offsets the element from the top */
+  top: -40%;
+  /* Offsets the element from the left */
+  left: -130%;
+  /* Sets the element width */
+  width: 75%;
+  /* Sets the element height */
+  height: 180%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  /* Applies a visual transform such as rotation or movement */
+  transform: skewX(-18deg);
+  /* Animates property changes smoothly */
+  transition: left 0.55s ease;
+  /* Controls whether the element receives pointer interactions */
+  pointer-events: none;
+}
+
+.mirror-btn:not(:disabled):hover::after {
+  /* Offsets the element from the left */
+  left: 145%;
+}
+
+.mirror-btn:not(:disabled):hover {
+  /* Applies a visual transform such as rotation or movement */
+  transform: translateY(-2px);
+}
+
+.mirror-btn:not(:disabled):active {
+  /* Applies a visual transform such as rotation or movement */
+  transform: translateY(0) scale(0.97);
+}
+
+.mirror-btn:focus-visible {
+  /* Adds a focus ring outside the element */
+  outline: 2px solid var(--cyan);
+  /* Sets the spacing around the focus ring */
+  outline-offset: 2px;
+}
+
+.mirror-btn:disabled {
+  /* Controls the element transparency */
+  opacity: 0.38;
+  /* Sets the mouse cursor shown over the element */
+  cursor: not-allowed;
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn-icon {
+  /* Sets the element width */
+  width: 17px;
+  /* Sets the element height */
+  height: 17px;
+  /* Controls whether a flex item may shrink */
+  flex-shrink: 0;
+}
+
+.btn-start:not(:disabled) {
+  /* Sets the border color */
+  border-color: rgba(110, 255, 200, 0.55);
+  background: linear-gradient(
+    180deg,
+    rgba(110, 255, 200, 0.32) 0%,
+    rgba(72, 224, 180, 0.12) 55%,
+    rgba(110, 255, 200, 0.22) 100%
+  );
+  box-shadow:
+    0 10px 24px rgba(110, 255, 200, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.78);
+}
+
+.btn-stop:not(:disabled) {
+  /* Sets the border color */
+  border-color: rgba(255, 126, 157, 0.55);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 126, 157, 0.3) 0%,
+    rgba(255, 92, 132, 0.12) 55%,
+    rgba(255, 126, 157, 0.2) 100%
+  );
+  box-shadow:
+    0 10px 24px rgba(255, 126, 157, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.76);
+}
+
+.btn-reset:not(:disabled) {
+  /* Sets the border color */
+  border-color: rgba(196, 228, 255, 0.45);
+}
+
+/* ---------- Footer ---------- */
+.card-footer {
+  /* Defines the element positioning method */
+  position: relative;
+  /* Controls the element stacking order */
+  z-index: 2;
+  /* Sets the top outer spacing */
+  margin-top: 1.2rem;
+  /* Defines the element layout mode */
+  display: flex;
+  /* Aligns children along the cross axis */
+  align-items: center;
+  /* Aligns children along the main axis */
+  justify-content: center;
+  /* Sets spacing between grid or flex children */
+  gap: 0.75rem;
+  /* Sets the text size */
+  font-size: 0.74rem;
+  /* Sets the foreground text color */
+  color: var(--text-muted);
+}
+
+.shortcut-hint {
+  /* Defines the element layout mode */
+  display: inline-flex;
+  /* Aligns children along the cross axis */
+  align-items: center;
+  /* Sets spacing between grid or flex children */
+  gap: 0.35rem;
+}
+
+kbd {
+  /* Chooses the font family for text rendering */
+  font-family: "JetBrains Mono", monospace;
+  /* Sets the text size */
+  font-size: 0.68rem;
+  /* Sets the inner spacing around the element */
+  padding: 0.14rem 0.42rem;
+  /* Rounds the element corners */
+  border-radius: 6px;
+  /* Sets the foreground text color */
+  color: var(--text-primary);
+  /* Sets a solid, gradient, or image background */
+  background: rgba(255, 255, 255, 0.12);
+  /* Sets the border width, style, and color */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  /* Adds a shadow, highlight, or inset glass edge */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.divider {
+  /* Sets the element width */
+  width: 3px;
+  /* Sets the element height */
+  height: 3px;
+  /* Rounds the element corners */
+  border-radius: 50%;
+  /* Sets a solid, gradient, or image background */
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Crystal Mirror Floor Reflection ---------- */
+.mirror-reflection {
+  /* Sets the element width */
+  width: 96%;
+  /* Sets the element height */
+  height: 92px;
+  /* Sets the top outer spacing */
+  margin-top: 8px;
+  /* Rounds the element corners */
+  border-radius: 26px 26px 10px 10px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(196, 228, 255, 0.04) 48%,
+    transparent 100%
+  );
+  /* Sets the top border */
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  /* Masks the element with a gradient or image */
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, transparent 92%);
+  /* Provides masking support for WebKit browsers */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, transparent 92%);
+  /* Controls how content outside the element box is handled */
+  overflow: hidden;
+  /* Controls whether the element receives pointer interactions */
+  pointer-events: none;
+  /* Controls whether users can select the text */
+  user-select: none;
+}
+
+.reflection-inner {
+  /* Sets the inner spacing around the element */
+  padding: 0.75rem 1.5rem 0;
+  /* Applies a visual transform such as rotation or movement */
+  transform: scaleY(-1);
+  /* Controls the element transparency */
+  opacity: 0.42;
+  /* Applies visual filters such as blur or drop shadow */
+  filter: blur(1.4px);
+  /* Defines the element layout mode */
+  display: flex;
+  /* Defines the direction of flex items */
+  flex-direction: column;
+  /* Aligns children along the cross axis */
+  align-items: center;
+  /* Sets spacing between grid or flex children */
+  gap: 0.7rem;
+}
+
+.reflection-buttons {
+  /* Sets the element width */
+  width: 100%;
+  /* Defines the element layout mode */
+  display: grid;
+  /* Defines the grid column tracks */
+  grid-template-columns: repeat(3, 1fr);
+  /* Sets spacing between grid or flex children */
+  gap: 0.75rem;
+}
+
+.reflection-buttons span {
+  /* Sets the element height */
+  height: 28px;
+  /* Rounds the element corners */
+  border-radius: 12px;
+  /* Sets the border width, style, and color */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  /* Sets a solid, gradient, or image background */
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.reflection-buttons span:first-child {
+  /* Sets the border color */
+  border-color: rgba(110, 255, 200, 0.42);
+  /* Sets a solid, gradient, or image background */
+  background: rgba(110, 255, 200, 0.16);
+}
+
+.reflection-buttons span:nth-child(2) {
+  /* Sets the border color */
+  border-color: rgba(255, 126, 157, 0.38);
+  /* Sets a solid, gradient, or image background */
+  background: rgba(255, 126, 157, 0.14);
+}
+
+.reflection-time {
+  /* Chooses the font family for text rendering */
+  font-family: "JetBrains Mono", monospace;
+  /* Sets the text size */
+  font-size: 1.35rem;
+  /* Sets the text weight */
+  font-weight: 600;
+  /* Adds or removes space between characters */
+  letter-spacing: 0.02em;
+  /* Sets the foreground text color */
+  color: var(--ice);
+}
+
+/* ---------- Responsive & Accessibility ---------- */
+@media (max-width: 460px) {
+  .crystal-card {
+    /* Sets the inner spacing around the element */
+    padding: 1.35rem 1.15rem 1.2rem;
+    /* Rounds the element corners */
+    border-radius: 24px;
+  }
+
+  .dial-container {
+    /* Sets the element width */
+    width: 240px;
+    /* Sets the element height */
+    height: 240px;
+  }
+
+  .time-main {
+    /* Sets the text size */
+    font-size: 2rem;
+  }
+
+  .controls {
+    /* Sets spacing between grid or flex children */
+    gap: 0.55rem;
+  }
+
+  .mirror-btn {
+    /* Sets the element height */
+    height: 46px;
+    /* Sets the text size */
+    font-size: 0.85rem;
+    /* Sets the inner spacing around the element */
+    padding: 0 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .status-pill[data-state="running"] .status-indicator {
+    /* Adds a named animation and its timing behavior */
+    animation: none;
+  }
+
+  .crystal-card,
+  .mirror-btn,
+  .mirror-btn::after {
+    /* Animates property changes smoothly */
+    transition: none;
+  }
+}
+

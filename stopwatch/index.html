@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prism — Crystal Mirror Stopwatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient prismatic light backdrop for mirror refraction -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-ice"></div>
+    <div class="light-beam"></div>
+    <div class="mirror-horizon"></div>
+  </div>
+
+  <main class="stage">
+    <section class="stopwatch-assembly" aria-label="Crystal Stopwatch">
+      <!-- Primary Crystal Glass Device -->
+      <div class="crystal-card" id="crystalCard">
+        <div class="specular-sheen" aria-hidden="true"></div>
+        <div class="edge-prism" aria-hidden="true"></div>
+
+        <header class="card-header">
+          <div class="brand">
+            <span class="prism-dot" aria-hidden="true"></span>
+            <span class="brand-name">CRYSTAL CHRONO</span>
+          </div>
+          <div class="status-pill" id="statusPill" data-state="idle">
+            <span class="status-indicator" aria-hidden="true"></span>
+            <span id="statusText">READY</span>
+          </div>
+        </header>
+
+        <!-- Precision Chronograph Dial & Readout -->
+        <div class="dial-container">
+          <svg class="chrono-ring" viewBox="0 0 280 280" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringPrism" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#7ee8fa" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#b8c0ff" stop-opacity="0.85" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="140" cy="140" r="124" />
+            <circle class="ring-ticks" cx="140" cy="140" r="114" />
+            <circle
+              class="ring-progress"
+              id="ringProgress"
+              cx="140"
+              cy="140"
+              r="124"
+            />
+          </svg>
+
+          <div class="time-readout" role="timer" aria-live="off">
+            <div class="time-main" id="timeMain">00:00:00</div>
+            <div class="time-sub">
+              <span class="ms-dot">.</span><span id="timeMs">00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Requested Controls: Start, Stop, Reset -->
+        <div class="controls" role="group" aria-label="Stopwatch controls">
+          <button
+            type="button"
+            id="startBtn"
+            class="mirror-btn btn-start"
+            aria-label="Start stopwatch"
+          >
+            <span class="btn-glass" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor" />
+            </svg>
+            <span>Start</span>
+          </button>
+
+          <button
+            type="button"
+            id="stopBtn"
+            class="mirror-btn btn-stop"
+            aria-label="Stop stopwatch"
+            disabled
+          >
+            <span class="btn-glass" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" />
+            </svg>
+            <span>Stop</span>
+          </button>
+
+          <button
+            type="button"
+            id="resetBtn"
+            class="mirror-btn btn-reset"
+            aria-label="Reset stopwatch"
+            disabled
+          >
+            <span class="btn-glass" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 5a7 7 0 1 1-6.65 4.84"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M5 4.5v5h5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <footer class="card-footer">
+          <span class="shortcut-hint"><kbd>Space</kbd> Start / Stop</span>
+          <span class="divider" aria-hidden="true"></span>
+          <span class="shortcut-hint"><kbd>R</kbd> Reset</span>
+        </footer>
+      </div>
+
+      <!-- Crystal Mirror Floor Reflection -->
+      <div class="mirror-reflection" aria-hidden="true">
+        <div class="reflection-inner">
+          <div class="reflection-time" id="reflectionTime">00:00:00.00</div>
+          <div class="reflection-buttons">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
