@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="title-row">
+      <h1>Quiz App</h1>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <span id="theme-icon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+
+    <section id="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz</h2>
+
+      <p id="progress" aria-live="polite">Question 1 of 10</p>
+
+      <div id="question" role="heading" aria-level="3">
+        Question text
+      </div>
+
+      <div id="options" aria-label="Answer choices">
+        <!-- Answer options will be added here. -->
+      </div>
+
+      <p id="feedback" aria-live="polite"></p>
+
+      <button id="previous-button" type="button">Previous</button>
+      <button id="next-button" type="button" hidden>Next</button>
+    </section>
+
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Quiz Result</h2>
+      <p id="score">Score: 0/10</p>
+      <p id="message">Result message</p>
+      <button id="restart-button" type="button">Restart</button>
+    </section>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
